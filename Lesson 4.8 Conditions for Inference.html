@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>Lesson 4.8 Conditions for Inference</title>
+<meta name="claude:search" content="An interactive AP Statistics lesson on the 10% condition and the Large Counts condition. Students grab handfuls of Skittles from a simulated bin of 10,000, answer checked questions, copy QuickNotes into a notebook, take a notes check, do the Check Your Understanding, finish the homework, and download a PDF record of their work to turn in. A self-paced, step-by-step student lesson page with simulations, binomial and Normal charts, and a built-in probability calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: one reading column that moves through five steps in order; the simulators are the only wide, boxed objects. */
+:root{
+  --bg:#f3f1f8; --surface:#ffffff; --ink:#1e1a2e; --muted:#5f5a76; --line:#dbd7e6;
+  --accent:#5a2a8c; --on-accent:#ffffff; --accent-soft:#ece4f7;
+  --good:#2a7a12; --good-soft:#e2f3d9; --bad:#b3202f; --bad-soft:#fbe4e6;
+  --bar:#8c86a6; --paper:#fbfcff; --rule:#cddaf1; --margin:#e7a1a8; --pen:#c22436;
+  --stop:#c8102e; --on-stop:#ffffff;
+  --c-green:#4caf1f; --c-red:#d0202e; --c-orange:#f27a1a; --c-yellow:#f0c213; --c-purple:#6a2c91;
+  --display:"Bricolage Grotesque","Trebuchet MS",Verdana,sans-serif;
+  --body:"Instrument Sans","Segoe UI",Verdana,sans-serif;
+  --hand:"Kalam","Segoe Print","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14121c; --surface:#1d1a29; --ink:#ece9f6; --muted:#a59fbd; --line:#353049;
+  --accent:#b99cf0; --on-accent:#1a1326; --accent-soft:#2a2140;
+  --good:#7fd45a; --good-soft:#1d3317; --bad:#ff8089; --bad-soft:#3d1b22;
+  --bar:#746e90; --paper:#191d2b; --rule:#2b3550; --margin:#6b3038; --pen:#ff8f9a;
+  --stop:#d8283f; --on-stop:#ffffff; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14121c; --surface:#1d1a29; --ink:#ece9f6; --muted:#a59fbd; --line:#353049;
+  --accent:#b99cf0; --on-accent:#1a1326; --accent-soft:#2a2140;
+  --good:#7fd45a; --good-soft:#1d3317; --bad:#ff8089; --bad-soft:#3d1b22;
+  --bar:#746e90; --paper:#191d2b; --rule:#2b3550; --margin:#6b3038; --pen:#ff8f9a;
+  --stop:#d8283f; --on-stop:#ffffff; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:800px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 110px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700}
+h2{font-size:clamp(1.35rem,4vw,1.75rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top{display:flex;flex-direction:column;gap:6px}
+.top p{color:var(--muted);max-width:62ch}
+var,i.v{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.steps button{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:0}
+.steps .n{font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.2}
+.steps .l{font-size:.72rem;line-height:1.2;text-align:center}
+@media (max-width:480px){.steps{gap:4px}.steps button{padding-inline:1px}.steps .l{font-size:.62rem;letter-spacing:-.01em}}
+.steps button.done .n{color:var(--good)}
+.steps button.cur{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.steps button.cur .n{color:var(--on-accent)}
+.steps button.locked{cursor:not-allowed;color:var(--muted);border-style:dashed;background:transparent}
+
+.step{display:flex;flex-direction:column;gap:20px}
+.lede{color:var(--muted);max-width:65ch}
+.scenario{border-left:5px solid var(--c-green);background:var(--surface);padding:14px 16px;border-radius:0 12px 12px 0;max-width:70ch}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.cap{font-size:.84rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* buttons */
+.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.link{border:0;background:none;padding:4px 2px;color:var(--accent);text-decoration:underline}
+
+/* simulators */
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+.sim>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bin{width:100%;aspect-ratio:1;display:block;background:var(--bg);border-radius:10px}
+.hand{display:flex;gap:8px}
+.candy{width:38px;height:38px;border-radius:50%;box-shadow:inset -4px -5px 0 rgba(0,0,0,.16),inset 4px 4px 0 rgba(255,255,255,.28)}
+.k0{background:var(--c-green)}.k1{background:var(--c-red)}.k2{background:var(--c-orange)}.k3{background:var(--c-yellow)}.k4{background:var(--c-purple)}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin-right:.3em}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.78rem}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+.readout{font-variant-numeric:tabular-nums}
+.readout b{font-family:var(--display)}
+.sim2-top{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center}
+.sim2-top>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+label.chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+label.chk input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--accent);flex:none}
+
+/* charts */
+.ch{width:100%;height:auto;display:block}
+.ch text{fill:var(--muted);font-size:11px;font-family:var(--body);font-variant-numeric:tabular-nums}
+.ch .grid{stroke:var(--line);stroke-width:1}
+.ch .axis{stroke:var(--muted);stroke-width:1}
+.ch .bar{fill:var(--bar)}
+.ch .bar.hi{fill:var(--c-green)}
+.ch .curve{fill:none;stroke:var(--accent);stroke-width:2.5}
+.ch .shade{fill:var(--accent);opacity:.3}
+.ch .pt{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:5px;border-radius:2px}
+
+/* questions */
+.q{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:4px 10px;padding-block:18px;border-top:1.5px solid var(--line)}
+.q-num{font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--accent);line-height:1.3}
+.q.correct .q-num,.q.done .q-num{color:var(--good)}
+.q-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.q-prompt{max-width:66ch}
+.stem{max-width:68ch;padding-top:18px;border-top:1.5px solid var(--line)}
+.stem + .q{border-top:0;padding-top:10px}
+.q + .q.sub{border-top:1px dashed var(--line)}
+.work{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;font-variant-numeric:tabular-nums}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2}
+.frac>span:first-child{border-bottom:1.5px solid var(--ink);padding:0 4px 3px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fields{display:flex;flex-direction:column;gap:8px}
+.in,select.in,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--muted);border-radius:8px;padding:6px 8px;max-width:100%}
+.in{font-variant-numeric:tabular-nums}
+.in.ok{border-color:var(--good);background:var(--good-soft)}
+.in.no{border-color:var(--bad);background:var(--bad-soft)}
+sup .in{font-size:.85rem;padding:2px 5px}
+textarea{width:100%;min-height:5.2rem;resize:vertical;line-height:1.45}
+textarea[readonly],.in:disabled{opacity:.85}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{font:inherit;color:var(--ink);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .lt{font-family:var(--display);font-weight:700;color:var(--accent);flex:none}
+.opt>span:last-child{min-width:0;flex:1}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--muted);text-decoration:line-through;cursor:default}
+.opt.wrong svg{opacity:.5}
+.opt.right{background:var(--good-soft);border-color:var(--good);cursor:default}
+.opt:disabled{cursor:default}
+.seg{display:inline-flex;border:1.5px solid var(--muted);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface);border:0;border-right:1px solid var(--line);padding:6px 11px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:var(--on-accent);font-weight:600}
+.seg button:disabled{cursor:default}
+.tog{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;border:1.5px solid transparent}
+.tog>span:first-child{flex:1 1 15rem;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tog.ok{background:var(--good-soft);border-color:var(--good)}
+.tog.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb{padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);max-width:66ch}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb b{font-family:var(--display)}
+.sol{border:1.5px dashed var(--accent);border-radius:10px;padding:10px 14px;max-width:68ch;display:flex;flex-direction:column;gap:8px}
+.sol .tag{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.sol ul{margin:0;padding-left:1.1rem}
+.q-chart{max-width:440px}
+
+/* callouts, stop, notebook */
+.callout{background:var(--accent-soft);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.callout .formula{font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--accent)}
+.stopline{display:flex;gap:14px;align-items:flex-start}
+.stop{flex:none;width:58px;height:58px;background:var(--stop);color:var(--on-stop);font-family:var(--display);font-weight:700;font-size:.92rem;display:grid;place-items:center;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.lockbox{border:1.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted)}
+.notebook{position:relative;background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(2.1rem - 1px),var(--rule) calc(2.1rem - 1px) 2.1rem);border:1.5px solid var(--line);border-radius:6px;padding:2.1rem 1.1rem 2.1rem 3.3rem;font-family:var(--hand);font-size:1.22rem;line-height:2.1rem;color:var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.notebook::before{content:"";position:absolute;top:0;bottom:0;left:2.5rem;width:2px;background:var(--margin)}
+.notebook h3{font-family:var(--hand);font-size:1.4rem;line-height:2.1rem;color:var(--pen)}
+.notebook .ltag{display:inline-block;border:2px solid var(--pen);padding:0 .35rem;margin-right:.4rem;line-height:1.5rem;font-size:1.05rem}
+.notebook .key{color:var(--pen);font-weight:700}
+.notebook small{font-size:1rem;color:var(--muted);display:block}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.sliders label{display:flex;flex-direction:column;gap:2px;font-weight:600}
+.sliders input{width:100%;accent-color:var(--accent)}
+.verdict{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border-radius:999px;padding:3px 12px;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;border:1.5px solid}
+.pill.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.pill.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+
+.next{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1.5px solid var(--line);padding-top:18px}
+.next span{color:var(--muted)}
+pre.sum{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.5;background:var(--bg);border-radius:10px;padding:12px;margin:0;max-height:22rem;overflow:auto}
+footer{color:var(--muted);font-size:.84rem;display:flex;flex-direction:column;gap:10px;border-top:1.5px solid var(--line);padding-top:16px}
+footer details>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px}
+footer summary{cursor:pointer}
+
+/* calculator */
+#calcBtn{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#calc{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px));width:min(350px,calc(100vw - 32px));max-height:min(74vh,560px);overflow:auto;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#calc .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#calc label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:2px}
+#calc .in{width:100%}
+#calc output{display:block;font-variant-numeric:tabular-nums;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:.92rem}
+
+@media (max-width:640px){
+  .sim,.sim2-top,.notebook,.sliders{grid-template-columns:minmax(0,1fr)}
+  .sim .bin{max-width:340px}
+  .sim2-top .bin{max-width:200px}
+  .notebook{font-size:1.1rem;padding-left:2.9rem;gap:2.1rem 0}
+  .notebook::before{left:2.2rem}
+  .opts.grid{grid-template-columns:minmax(0,1fr)}
+  .candy{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:no-preference){ .candy{animation:pop .25s ease-out both} @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">AP Statistics · Lesson 4.8</span>
+    <h1>Conditions for Inference</h1>
+    <p>Work through the five steps in order. Each step opens when you finish the one before it. Keep your notebook and a calculator nearby.</p>
+  </header>
+
+  <nav class="steps" id="steps" aria-label="Lesson steps"></nav>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="step" id="step-0">
+      <h2>Do You Like Green Skittles?</h2>
+      <p class="scenario">In 2021 Skittles changed the flavor of green from sour apple to lime (thank goodness!). Mr. Wilcox takes a small handful of 5 Skittles (without replacement) from a bin of 10,000 Skittles and gets ALL GREEN (yes!). If 20% of the Skittles are green, what is the probability of this happening?</p>
+
+      <div class="panel sim" id="sim1">
+        <div>
+          <canvas class="bin" id="bin1" role="img" aria-label="The bin of 10,000 Skittles drawn as a 100 by 100 grid of colored dots. One in five is green."></canvas>
+          <p class="cap">Every dot is one Skittle: 10,000 in the bin, 2,000 of them green. Rings mark the ones just taken.</p>
+        </div>
+        <div>
+          <h3>Grab a handful of 5</h3>
+          <div class="hand" id="hand1" aria-live="polite"></div>
+          <div class="scroll"><table id="draws1"></table></div>
+          <div class="row">
+            <button class="btn primary" id="g5">Grab 5</button>
+            <button class="btn" id="g5k">Grab 1,000 handfuls</button>
+            <button class="btn" id="g5m">Grab 100,000</button>
+          </div>
+          <div class="scroll"><table id="tally1"></table></div>
+          <p class="readout" id="read1"></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="q" data-q="a1"></div>
+        <div class="q" data-q="a2"></div>
+        <div class="q" data-q="a3"></div>
+        <div class="q" data-q="a4"></div>
+      </div>
+
+      <div class="callout" id="deb10" hidden>
+        <span class="eyebrow">What you just found</span>
+        <h3>The 10% condition</h3>
+        <p class="formula"><var>n</var> ≤ 0.10<var>N</var></p>
+        <p><var>n</var> is the sample size and <var>N</var> is the population size. Here 5 ≤ 0.10(10,000) = 1,000. Taking 5 Skittles barely changes the bin, so the binomial formula lands almost exactly on the true answer.</p>
+        <div class="scroll"><table id="cmp10"></table></div>
+        <p class="cap">Chance that the next Skittle is green, if every Skittle so far has been green. In a bin of only 20, the draws depend on each other so much that five greens cannot happen at all.</p>
+      </div>
+
+      <div class="lockbox" id="part2lock">Part 2 opens after you finish questions 1–4.</div>
+
+      <div id="part2" class="step" hidden>
+        <div class="stopline">
+          <div class="stop" aria-hidden="true">STOP</div>
+          <p>Mr. Wilcox now grabs 100 Skittles (without replacement) from the large bin of 10,000 Skittles. Let <var>X</var> = number of green Skittles in a handful of 100 Skittles. <var>X</var> can be considered a binomial random variable because the 10% condition is satisfied.</p>
+        </div>
+
+        <div class="panel" id="sim2">
+          <div class="sim2-top">
+            <canvas class="bin" id="bin2" role="img" aria-label="The same bin of 10,000 Skittles with the 100 just taken marked."></canvas>
+            <div>
+              <h3>Grab a handful of 100</h3>
+              <p class="readout" id="read2"></p>
+              <div class="row">
+                <button class="btn primary" id="g100">Grab 100</button>
+                <button class="btn" id="g100k">Grab 1,000 handfuls</button>
+              </div>
+              <label class="chk" id="curveWrap" hidden><input type="checkbox" id="curveOn"><span>Draw the Normal curve N(20, 4) on top</span></label>
+            </div>
+          </div>
+          <div id="chart2"></div>
+          <div class="legend">
+            <span><i style="background:var(--bar)"></i>Binomial model for <var>X</var></span>
+            <span id="legHi" hidden><i style="background:var(--c-green)"></i>At most 11 green</span>
+            <span><i style="background:var(--ink);width:8px;height:8px;border-radius:50%"></i>Your handfuls so far</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="q" data-q="a5"></div>
+          <div class="q" data-q="a6"></div>
+          <div class="q" data-q="a7"></div>
+          <div class="q" data-q="a8"></div>
+        </div>
+
+        <div class="callout" id="debLC" hidden>
+          <span class="eyebrow">What you just found</span>
+          <h3>The Large Counts condition</h3>
+          <p class="formula"><var>np</var> ≥ 10 &nbsp;and&nbsp; <var>n</var>(1 − <var>p</var>) ≥ 10</p>
+          <p>The binomial distribution gave 0.0126 and the Normal distribution gave 0.0122: almost the same. That works here because we expect <var>np</var> = 100(0.20) = 20 green Skittles and <var>n</var>(1 − <var>p</var>) = 100(0.80) = 80 that are not green, and both counts are at least 10.</p>
+        </div>
+      </div>
+
+      <div class="next" data-next="0"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="step-1" hidden>
+      <h2>QuickNotes</h2>
+      <p class="lede">Copy both notes into your notebook, word for word. You will answer questions about them next.</p>
+      <div class="notebook">
+        <div>
+          <h3><span class="ltag">LT #1</span>10% condition</h3>
+          <p>When taking a random sample (without replacement) of size <var>n</var> from a population of size <var>N</var>, we can use a binomial distribution if</p>
+          <p class="key"><var>n</var> ≤ 0.10<var>N</var></p>
+          <small><var>n</var> = sample size, <var>N</var> = population size</small>
+        </div>
+        <div>
+          <h3><span class="ltag">LT #2</span>Large Counts condition</h3>
+          <p>Use a Normal distribution to model a binomial distribution if</p>
+          <p class="key"><var>np</var> ≥ 10 and <var>n</var>(1 − <var>p</var>) ≥ 10</p>
+          <small><var>np</var> = expected number of successes</small>
+          <small><var>n</var>(1 − <var>p</var>) = expected number of failures</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>See the Large Counts condition at work</h3>
+        <p class="cap">Move the sliders. The bars are the binomial distribution; the curve is the Normal distribution with the same mean and standard deviation. Watch when the curve fits the bars and when it does not.</p>
+        <div class="sliders">
+          <label for="exN"><span>Number of trials <var>n</var> = <span class="num" id="exNv"></span></span><input type="range" id="exN" min="5" max="200" step="1" value="100"></label>
+          <label for="exP"><span>Probability of success <var>p</var> = <span class="num" id="exPv"></span></span><input type="range" id="exP" min="0.01" max="0.99" step="0.01" value="0.2"></label>
+        </div>
+        <div id="chartEx"></div>
+        <div class="verdict" id="exVerdict" aria-live="polite"></div>
+        <div class="row">
+          <button class="btn" data-preset="100,0.2">Skittles handful</button>
+          <button class="btn" data-preset="12,0.5">Few trials</button>
+          <button class="btn" data-preset="60,0.04">Rare success</button>
+          <button class="btn" data-preset="60,0.96">Rare failure</button>
+        </div>
+      </div>
+
+      <label class="chk"><input type="checkbox" id="copied"><span><b>I copied both QuickNotes into my notebook.</b></span></label>
+      <div class="next" data-next="1"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" id="step-2" hidden>
+      <h2>Notes check</h2>
+      <p class="lede">Seven quick questions about the QuickNotes. Use your notebook.</p>
+      <div>
+        <div class="q" data-q="n1"></div><div class="q" data-q="n2"></div><div class="q" data-q="n3"></div>
+        <div class="q" data-q="n4"></div><div class="q" data-q="n5"></div><div class="q" data-q="n6"></div>
+        <div class="q" data-q="n7"></div>
+      </div>
+      <div class="next" data-next="2"></div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" id="step-3" hidden>
+      <h2>Check Your Understanding</h2>
+      <p class="scenario">Suppose that 65% of high school students eat breakfast before going to school. A random sample of 500 high school students were surveyed. Let <var>X</var> = the number of high school students in a random sample of size 500 who eat breakfast before going to school.</p>
+      <div>
+        <div class="q" data-q="c1"></div><div class="q" data-q="c2"></div>
+        <div class="q" data-q="c3"></div><div class="q" data-q="c4"></div>
+      </div>
+      <div class="next" data-next="3"></div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" id="step-4" hidden>
+      <h2>Homework</h2>
+      <p class="lede">Answer every part. Written answers are compared with the answer key after you commit to them, and your first tries are recorded in the PDF you turn in.</p>
+      <div>
+        <p class="stem"><b>1.</b> Determine if a binomial distribution can be used to model each of the following random variables. Give a reason for your answer.</p>
+        <div class="q" data-q="h1a"></div><div class="q sub" data-q="h1b"></div><div class="q sub" data-q="h1c"></div>
+
+        <p class="stem"><b>2.</b> Calliope’s school recently conducted a survey among the student body and found that 39% of students at the school would prefer having year-round school with Fridays, Saturdays, and Sundays off, rather than going to school five days a week and having a long summer vacation. There are 274 students at Calliope’s school. Calliope wants to take a random sample of students from her school and count the number of students who prefer year-round school. Let <var>Y</var> be the number of students in a random sample of size <var>n</var> who prefer year-round school.</p>
+        <div class="q" data-q="h2v"></div><div class="q sub" data-q="h2e"></div>
+
+        <p class="stem"><b>3.</b> According to a study from the Pew Research Center, 76% of Americans have traveled outside of the U.S. at least once. A random sample of 150 Americans was selected. Consider the number of Americans in the sample who have traveled outside of the U.S. at least once.</p>
+        <div class="q" data-q="h3a"></div><div class="q sub" data-q="h3b"></div><div class="q sub" data-q="h3c"></div><div class="q sub" data-q="h3d"></div><div class="q sub" data-q="h3e"></div>
+
+        <p class="stem"><b>4.</b> The Environmental Working Group (EWG) has a database with the nutritional information of more than 84,000 foods. They found that 27% of these foods contain trans fat, an industrially produced fat that is known to have particularly negative effects on cardiovascular health.<br><br>Oummu wanted to investigate how many food items contain trans fat at her large local grocery store. She selected a random sample of 200 foods from the store. Let <var>F</var> be the number of foods in a random sample of 200 that contain trans fat. Assume that Oummu’s grocery store has the same percent of foods with trans fat as the EWG database.</p>
+        <div class="q" data-q="h4a"></div><div class="q sub" data-q="h4b"></div><div class="q sub" data-q="h4c"></div><div class="q sub" data-q="h4d"></div><div class="q sub" data-q="h4e"></div><div class="q sub" data-q="h4f"></div>
+
+        <p class="stem"><b>5.</b> To understand why the Large Counts condition allows us to approximate a binomial distribution with a normal distribution, we will consider the distribution of some binomial random variables where the Large Counts condition is not satisfied.</p>
+        <div class="q" data-q="h5a"></div><div class="q sub" data-q="h5b"></div><div class="q sub" data-q="h5c"></div><div class="q sub" data-q="h5d"></div><div class="q sub" data-q="h5e"></div>
+
+        <div class="q" data-q="h6"></div>
+        <div class="q" data-q="h7"></div>
+      </div>
+
+      <div class="panel">
+        <div class="callout" id="finish" hidden>
+          <h3>You finished Lesson 4.8</h3>
+          <p>Type your name, download the PDF of your work, and upload that file to Google Classroom.</p>
+        </div>
+        <h3>Turn it in</h3>
+        <p class="cap">Type your name, then download a PDF of your work and upload it to Google Classroom. Your answers are saved in this browser only, so finish and download on the same device.</p>
+        <div class="field"><label for="sname"><b>Name</b></label><input class="in" id="sname" autocomplete="name" style="width:16rem"></div>
+        <div class="row"><button class="btn primary" id="pdfBtn">Download my work as a PDF</button><button class="btn" id="copySum">Copy a text summary instead</button></div>
+        <p id="pdfMsg" role="status"></p>
+        <p class="cap" id="pdfNote"></p>
+        <p class="cap" id="copyMsg" role="status"></p>
+        <pre class="sum" id="sum" tabindex="0"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Activity, QuickNotes, Check Your Understanding and homework are from Math Medic, AP Statistics Lesson 4.8. The simulations and the notes check were added for this class.</p>
+    <details>
+      <summary>Start over</summary>
+      <div><span>This erases every answer saved in this browser.</span><button class="btn" id="resetAll">Erase my answers</button></div>
+    </details>
+    <details>
+      <summary>Teacher preview</summary>
+      <div><label for="tcode">Code</label><input class="in" id="tcode" style="width:10rem" autocomplete="off"><button class="btn" id="tgo">Unlock every step</button><span id="tmsg" role="status"></span></div>
+    </details>
+  </footer>
+</div>
+
+<button class="btn primary" id="calcBtn" aria-expanded="false" aria-controls="calc">Calculator</button>
+<aside id="calc" hidden aria-label="Probability calculator">
+  <h3>Binomial</h3>
+  <div class="g">
+    <label>n (trials)<input class="in" id="cbn" inputmode="numeric" value="100"></label>
+    <label>p (success)<input class="in" id="cbp" inputmode="decimal" value="0.2"></label>
+    <label>k (value)<input class="in" id="cbk" inputmode="numeric" value="20"></label>
+  </div>
+  <output id="cbo"></output>
+  <h3>Normal</h3>
+  <div class="g">
+    <label>Mean<input class="in" id="cnm" inputmode="decimal" value="0"></label>
+    <label>SD<input class="in" id="cns" inputmode="decimal" value="1"></label>
+    <label>Lower bound (blank = −∞)<input class="in" id="cnl" inputmode="decimal" value=""></label>
+    <label>Upper bound (blank = +∞)<input class="in" id="cnu" inputmode="decimal" value="1"></label>
+  </div>
+  <output id="cno"></output>
+</aside>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = n => n.toLocaleString('en-US');
+
+/* ---------- math ---------- */
+const LF = [0];
+function lf(n){ while (LF.length <= n) LF.push(LF[LF.length - 1] + Math.log(LF.length)); return LF[n]; }
+function pmf(n, p, k){
+  if (k < 0 || k > n) return 0;
+  if (p <= 0) return k === 0 ? 1 : 0;
+  if (p >= 1) return k === n ? 1 : 0;
+  return Math.exp(lf(n) - lf(k) - lf(n - k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+function cdf(n, p, k){ let s = 0; for (let i = 0; i <= Math.min(k, n); i++) s += pmf(n, p, i); return Math.min(1, s); }
+function ncdf(z){
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+  const q = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - q : q;
+}
+function num(s){
+  s = String(s ?? '').trim().replace(/[,\s]/g, '').replace(/[−–]/g, '-');
+  if (!s) return NaN;
+  let pct = false;
+  if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  if (/^-?\d+\/\d+$/.test(s)) { const [a, b] = s.split('/'); return a / b; }
+  const v = Number(s);
+  return pct ? v / 100 : v;
+}
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+
+/* ---------- charts ---------- */
+function chart(o){
+  const W = o.w || 560, H = o.h || 230, m = {l: o.noY ? 12 : 46, r: 12, t: 10, b: o.xlabel ? 40 : 24};
+  const xs = o.xs, ps = o.ps || xs.map(() => 0), n = xs.length, x0 = xs[0];
+  const dotVals = o.dots ? Object.values(o.dots) : [];
+  let ymax = Math.max(1e-6, ...ps, o.curve ? 0.39894 / o.curve.sd : 0, ...dotVals) * 1.06;
+  const step = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5].find(s => ymax / s <= 6) || 0.5;
+  ymax = Math.ceil(ymax / step - 1e-9) * step;
+  const pw = W - m.l - m.r, ph = H - m.t - m.b, bw = pw / n;
+  const X = x => m.l + (x - x0 + 0.5) * bw, Y = p => m.t + ph * (1 - p / ymax);
+  let s = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Probability distribution')}">`;
+  if (!o.noY) {
+    const dec = step < 0.01 ? 3 : 2;
+    for (let v = 0; v <= ymax + 1e-9; v += step) {
+      s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(dec)}</text>`;
+    }
+    s += `<text transform="translate(11 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">Probability</text>`;
+  }
+  const gap = Math.min(1.2, bw * 0.08);
+  if (o.ps) xs.forEach((x, i) => {
+    const h = ph * ps[i] / ymax;
+    if (h > 0.05) s += `<rect class="bar${o.hi && o.hi(x) ? ' hi' : ''}" x="${(X(x) - bw / 2 + gap).toFixed(2)}" y="${(Y(ps[i])).toFixed(2)}" width="${(bw - 2 * gap).toFixed(2)}" height="${h.toFixed(2)}"/>`;
+  });
+  if (o.curve) {
+    const {mu, sd, shade} = o.curve, a = x0 - 0.5, b = x0 + n - 0.5;
+    const f = x => Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * 2.5066283);
+    const px = x => m.l + (x - a) * bw;
+    let d = '', sh = '';
+    for (let i = 0; i <= 120; i++) { const x = a + (b - a) * i / 120; d += (i ? 'L' : 'M') + px(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1); }
+    if (shade != null) {
+      const e = Math.min(shade, b);
+      sh = `M${px(a).toFixed(1)} ${Y(0)}`;
+      for (let i = 0; i <= 60; i++) { const x = a + (e - a) * i / 60; sh += 'L' + px(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1); }
+      sh += `L${px(e).toFixed(1)} ${Y(0)}Z`;
+      s += `<path class="shade" d="${sh}"/>`;
+    }
+    s += `<path class="curve" d="${d}"/>`;
+  }
+  if (o.dots) for (const k in o.dots) { const x = +k; if (x >= x0 && x <= xs[n - 1]) s += `<circle class="pt" cx="${X(x).toFixed(1)}" cy="${Y(o.dots[k]).toFixed(1)}" r="3"/>`; }
+  s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const span = xs[n - 1] - x0;
+  const ts = o.tick || (span <= 12 ? 1 : span <= 25 ? 2 : span <= 60 ? 5 : span <= 120 ? 10 : 20);
+  const ticks = o.ticks || xs.filter(x => x % ts === 0);
+  for (const x of ticks) s += `<line class="axis" x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(0) + 4}"/><text x="${X(x)}" y="${Y(0) + 16}" text-anchor="middle">${x}</text>`;
+  if (o.xlabel) s += `<text x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle">${esc(o.xlabel)}</text>`;
+  return s + '</svg>';
+}
+const binom = (n, p, a = 0, b = n, extra = {}) => Object.assign({xs: range(a, b), ps: range(a, b).map(k => pmf(n, p, k)), xlabel: '# of Successes'}, extra);
+
+/* ---------- questions ---------- */
+const Q = {}, ORDER = {act1: [], act2: [], notes: [], cyu: [], hw: []};
+function add(group, id, def){ def.id = id; def.group = group; Q[id] = def; ORDER[group].push(id); }
+const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const YN = ['Yes', 'No'];
+
+add('act1', 'a1', {num: '1', type: 'toggle', prompt: 'Is this a binomial setting? Run the BINS check: mark each condition as met or not met.',
+  choices: ['Met', 'Not met'],
+  items: [
+    {label: '<b>B</b>inary: each Skittle is green or not green', ans: 0},
+    {label: '<b>I</b>ndependent: knowing one draw tells you nothing about the next draw', ans: 1},
+    {label: '<b>N</b>umber of trials is fixed: 5 Skittles', ans: 0},
+    {label: '<b>S</b>ame probability of success on each trial', ans: 0}],
+  hint: 'Exactly one of the four fails. Think about what “without replacement” does to the bin after each Skittle comes out.',
+  sol: '<p><b>No.</b> The Independent condition is not satisfied because we are sampling without replacement.</p>'});
+add('act1', 'a2', {num: '2', type: 'num',
+  prompt: 'Find the probability of getting 5 green Skittles if this is <b>not a binomial setting</b>. Think P(1st green AND 2nd green AND 3rd green …). Fill in the second fraction, then multiply all five.',
+  layout: `<span>P(all 5 green) =</span> ${F('2,000', '10,000')} <span>×</span> ${F('{n2}', '{d2}')} <span>×</span> ${F('1,998', '9,998')} <span>×</span> ${F('1,997', '9,997')} <span>×</span> ${F('1,996', '9,996')} <span>=</span> {ans}`,
+  fields: [{id: 'n2', ans: 1999, w: 7, short: '2nd numerator:'}, {id: 'd2', ans: 9999, w: 7, short: '2nd denominator:'},
+    {id: 'ans', ans: 0.00031872, tol: 6e-7, w: 11, short: 'P(all 5 green) =', near: [{v: 0.00032, tol: 1.5e-7, msg: '0.00032 is what you would get <i>with</i> replacement. Keep six decimal places to see the difference.'}]}],
+  hint: 'After one green is gone, 1,999 greens are left among 9,999 Skittles. Round your product to six decimal places.',
+  sol: `<div class="work"><span>P(all 5 green) =</span> ${F('2,000', '10,000')} <span>×</span> ${F('1,999', '9,999')} <span>×</span> ${F('1,998', '9,998')} <span>×</span> ${F('1,997', '9,997')} <span>×</span> ${F('1,996', '9,996')} <span>= 0.000319</span></div>`});
+add('act1', 'a3', {num: '3', type: 'num',
+  prompt: 'Find the probability of getting 5 green Skittles if this <b>were a binomial setting</b>. Think binomial formula. Fill in each blank.',
+  layout: `<span>P(all 5 green) =</span> <span><sub>5</sub>C<sub>{k}</sub></span> <span>(0.20)<sup>{e1}</sup></span> <span>(0.80)<sup>{e2}</sup></span> <span>=</span> {ans}`,
+  fields: [{id: 'k', ans: 5, w: 4, short: 'successes chosen (5 C ?):'}, {id: 'e1', ans: 5, w: 4, short: 'exponent on 0.20:'}, {id: 'e2', ans: 0, w: 4, short: 'exponent on 0.80:'},
+    {id: 'ans', ans: 0.00032, tol: 4e-7, w: 11, short: 'P(all 5 green) =', near: [{v: 0.000319, tol: 1.5e-7, msg: '0.000319 is the without-replacement answer. In a binomial setting every draw has probability exactly 0.20.'}]}],
+  hint: 'You want 5 successes in 5 trials, so there are 0 failures.',
+  sol: '<p>P(all 5 green) = <sub>5</sub>C<sub>5</sub> (0.20)<sup>5</sup> (0.80)<sup>0</sup> = 0.000320</p>'});
+add('act1', 'a4', {num: '4', type: 'mc', prompt: 'How do your answers from #2 and #3 compare? Why do you think this is?',
+  opts: [
+    {t: 'Exactly the same, because both are binomial settings.', why: 'Compare the sixth decimal place: 0.000319 and 0.000320 are not identical, and #2 is not a binomial setting.'},
+    {t: 'Almost the same. Taking 5 Skittles out of 10,000 barely changes the chance of green from one draw to the next.', ok: 1, why: 'The sample is tiny compared with the population, so the probabilities in #2 hardly move.'},
+    {t: 'Very different, because sampling without replacement changes the probability on every draw.', why: 'The probability does change on every draw, but look at how little: 0.2000, 0.1999, 0.1998 … The two answers differ by about 0.000001.'},
+    {t: 'Almost the same, because 20% is a small probability.', why: 'The size of p is not the reason. What matters is how big the sample is compared with the bin.'}],
+  sol: '<p>Almost the same. The probabilities in #2 change so little because the sample is small relative to the population.</p>'});
+
+add('act2', 'a5', {num: '5', type: 'num', prompt: 'What is the probability of getting at most 11 green Skittles? Use a binomial distribution with <var>n</var> = 100 and <var>p</var> = 0.20.',
+  fields: [{id: 'ans', label: 'P(<var>X</var> ≤ 11) =', short: 'P(X ≤ 11) =', ans: cdf(100, .2, 11), tol: 0.0006, w: 10, near: [
+    {v: cdf(100, .2, 10), tol: 0.0003, msg: 'That is P(<var>X</var> ≤ 10). “At most 11” includes 11.'},
+    {v: pmf(100, .2, 11), tol: 0.0003, msg: 'That is P(<var>X</var> = 11). “At most 11” means 11 or fewer, so you need the cumulative probability.'},
+    {v: 1 - cdf(100, .2, 11), tol: 0.001, msg: 'That is P(<var>X</var> > 11), the complement of what you want.'}]}],
+  hint: 'TI-84: binomcdf(100, 0.2, 11). Desmos: binomialdist(100, 0.2).cdf(11). You can also open the Calculator button on this page.',
+  sol: '<p>binomialdist(<var>n</var>: 100, <var>p</var>: 0.2) &nbsp;→&nbsp; P(<var>X</var> ≤ 11) = <b>0.0126</b></p>'});
+add('act2', 'a6', {num: '6', type: 'mc', prompt: 'What is the approximate shape of the distribution? Use the graph above.',
+  opts: [{t: 'Skewed right', why: 'A right-skewed graph has a long tail toward large values. These bars fall away about evenly on both sides of 20.'},
+    {t: 'Skewed left', why: 'A left-skewed graph has a long tail toward small values. These bars fall away about evenly on both sides of 20.'},
+    {t: 'Approximately Normal', ok: 1, why: 'Single peak near 20, symmetric, bell shaped.'},
+    {t: 'Uniform', why: 'A uniform distribution has bars of equal height. These rise to a peak at 20.'}],
+  sol: '<p>Approximately Normal.</p>'});
+add('act2', 'a7', {num: '7', type: 'num', prompt: 'Calculate the mean and standard deviation of <var>X</var>.',
+  fields: [{id: 'mean', label: 'Mean =', short: 'mean', ans: 20, tol: 0.001, w: 8},
+    {id: 'sd', label: 'SD =', short: 'SD', ans: 4, tol: 0.005, w: 8, near: [{v: 16, tol: 0.01, msg: '16 is the variance, <var>np</var>(1 − <var>p</var>). Take the square root to get the standard deviation.'}]}],
+  hint: 'Mean = <var>np</var> and SD = √(<var>np</var>(1 − <var>p</var>)).',
+  sol: '<p>Mean = 100(0.20) = <b>20</b> &nbsp;&nbsp; SD = √(100(0.2)(0.8)) = <b>4</b></p>'});
+add('act2', 'a8', {num: '8', type: 'num', prompt: 'Re-do problem #5 using a normal distribution.',
+  fields: [{id: 'z', label: '<var>z</var> =', short: 'z', ans: -2.25, tol: 0.006, w: 8, near: [{v: 2.25, tol: 0.006, msg: 'Check the sign: 11 is below the mean of 20, so <var>z</var> is negative.'}]},
+    {id: 'area', label: 'Area =', short: 'area', ans: ncdf(-2.25), tol: 0.0005, w: 10, near: [{v: 1 - ncdf(-2.25), tol: 0.001, msg: 'That is the area to the right of 11. You want the area to the left.'}]}],
+  hint: '<var>z</var> = (value − mean) ÷ SD, then find the area to the left of <var>z</var>. TI-84: normalcdf(−1E99, 11, 20, 4).',
+  sol: `<div class="work"><span><var>z</var> =</span> ${F('11 − 20', '4')} <span>= −2.25</span> <span>&nbsp; Area = <b>0.0122</b></span></div>`});
+
+add('notes', 'n1', {num: '1', type: 'mc', prompt: 'The 10% condition rescues which part of BINS when you sample without replacement?',
+  opts: [{t: 'Binary', why: 'Each trial is still a success or a failure whether or not you replace.'},
+    {t: 'Independent', ok: 1, why: 'Without replacement the draws are not independent, but when <var>n</var> ≤ 0.10<var>N</var> they are close enough to treat as independent.'},
+    {t: 'Number of trials is fixed', why: 'The number of trials is set by the sample size either way.'},
+    {t: 'Same probability of success', why: 'Close. The chance does shift a little from draw to draw, but the condition that fails in the BINS check is the one about each draw affecting the next.'}]});
+add('notes', 'n2', {num: '2', type: 'num', prompt: 'A school has 1,200 students. What is the largest random sample (without replacement) that still meets the 10% condition?',
+  fields: [{id: 'n', label: 'Largest <var>n</var> =', short: 'n', ans: 120, tol: 0.001, w: 8}],
+  hint: 'Find 0.10<var>N</var>.', sol: '<p><var>n</var> ≤ 0.10(1,200) = <b>120</b></p>'});
+add('notes', 'n3', {num: '3', type: 'mc', prompt: 'A club has 85 members. You randomly select 12 of them without replacement and count how many are seniors. Can you use a binomial distribution?',
+  opts: [{t: 'Yes, because 12 is at least 10.', why: 'That mixes up the two conditions. “At least 10” belongs to Large Counts, and it is about <var>np</var> and <var>n</var>(1 − <var>p</var>), not <var>n</var>.'},
+    {t: 'Yes, because the sample is random.', why: 'Random selection is needed, but it does not make draws without replacement independent.'},
+    {t: 'No, because 12 > 0.10(85) = 8.5.', ok: 1, why: 'The sample is more than 10% of the population, so the draws cannot be treated as independent.'},
+    {t: 'No, because the population is smaller than 100.', why: 'There is no cutoff of 100. Compare the sample size with 10% of the population.'}]});
+add('notes', 'n4', {num: '4', type: 'mc', prompt: 'In the Large Counts condition, what do <var>np</var> and <var>n</var>(1 − <var>p</var>) stand for?',
+  opts: [{t: 'The mean and the standard deviation', why: '<var>np</var> is the mean, but the standard deviation is √(<var>np</var>(1 − <var>p</var>)).'},
+    {t: 'The expected number of successes and the expected number of failures', ok: 1, why: 'Both expected counts have to be at least 10.'},
+    {t: 'The sample size and the population size', why: 'Those are <var>n</var> and <var>N</var>, which belong to the 10% condition.'},
+    {t: 'The probability of success and the probability of failure', why: 'Those are <var>p</var> and 1 − <var>p</var>. Multiplying by <var>n</var> turns them into expected counts.'}]});
+add('notes', 'n5', {num: '5', type: 'num', prompt: '<var>X</var> is binomial with <var>n</var> = 40 and <var>p</var> = 0.15. Check the Large Counts condition.',
+  fields: [{id: 'np', label: '<var>np</var> =', short: 'np', ans: 6, tol: 0.001, w: 7},
+    {id: 'nq', label: '<var>n</var>(1 − <var>p</var>) =', short: 'n(1−p)', ans: 34, tol: 0.001, w: 7},
+    {id: 'ok', label: 'Large Counts met?', short: 'met?', kind: 'select', opts: YN, ans: 'No'}],
+  hint: 'Both counts must be at least 10.', sol: '<p><var>np</var> = 40(0.15) = 6, which is less than 10, so the condition is <b>not</b> met even though <var>n</var>(1 − <var>p</var>) = 34.</p>'});
+add('notes', 'n6', {num: '6', type: 'toggle', prompt: 'Which condition answers each question?', choices: ['10%', 'Large Counts'],
+  items: [{label: 'I sampled without replacement. Can I still use a binomial distribution?', ans: 0},
+    {label: 'Can I use a Normal curve to approximate this binomial distribution?', ans: 1},
+    {label: 'Is a sample of 150 small enough compared with a school of 2,000?', ans: 0},
+    {label: 'Do I expect enough successes and enough failures?', ans: 1}],
+  hint: 'LT #1 compares the sample with the population. LT #2 compares expected counts with 10.',
+  sol: '<p>10% condition: binomial even without replacement. Large Counts condition: Normal curve for a binomial distribution.</p>'});
+add('notes', 'n7', {num: '7', type: 'mc', prompt: '<var>X</var> is binomial with <var>n</var> = 200 and <var>p</var> = 0.03. A classmate says the Large Counts condition is met because <var>n</var>(1 − <var>p</var>) = 194 ≥ 10. Are they right?',
+  opts: [{t: 'Yes. One count of at least 10 is enough.', why: 'The note says <var>np</var> ≥ 10 <b>and</b> <var>n</var>(1 − <var>p</var>) ≥ 10. Check the other count.'},
+    {t: 'No. <var>np</var> = 6 is less than 10, and both counts must be at least 10.', ok: 1, why: 'With only 6 expected successes the distribution piles up near 0 and is skewed right.'},
+    {t: 'No, because 200 is more than 10% of the population.', why: 'Nothing here is about population size. That is the 10% condition.'}]});
+
+add('cyu', 'c1', {num: '1', type: 'text', min: 25, prompt: 'Explain why <var>X</var> can be modeled by a binomial distribution even though the sample was selected without replacement.',
+  sol: '<ul><li><b>Binary:</b> each trial is a success (eats breakfast) or failure (no breakfast).</li><li><b>Independent:</b> not independent (no replacement), but <var>n</var> = 500 ≤ 10% of all high school students. This is the 10% condition.</li><li><b>Number</b> of trials is fixed (<var>n</var> = 500).</li><li><b>Same</b> probability of success (<var>p</var> = 0.65).</li></ul>'});
+add('cyu', 'c2', {num: '2', type: 'num', prompt: 'Use a binomial distribution to find the probability that 300 or fewer high school students in the sample eat breakfast before going to school.',
+  fields: [{id: 'ans', label: 'P(<var>X</var> ≤ 300) =', short: 'P(X ≤ 300) =', ans: cdf(500, .65, 300), tol: 0.0012, w: 10,
+    near: [{v: cdf(500, .65, 299), tol: 0.0006, msg: 'That is P(<var>X</var> ≤ 299). “300 or fewer” includes 300.'}]}],
+  hint: 'TI-84: binomcdf(500, 0.65, 300).', sol: '<p>binomialdist(500, 0.65) &nbsp;→&nbsp; P(<var>X</var> ≤ 300) = <b>0.011</b></p>'});
+add('cyu', 'c3', {num: '3', type: 'num', prompt: 'Is it appropriate to use a normal approximation for the random variable <var>X</var>? Compute both counts, then decide.',
+  fields: [{id: 'np', label: '<var>np</var> =', short: 'np', ans: 325, tol: 0.001, w: 8},
+    {id: 'nq', label: '<var>n</var>(1 − <var>p</var>) =', short: 'n(1−p)', ans: 175, tol: 0.001, w: 8},
+    {id: 'ok', label: 'Appropriate?', short: 'appropriate?', kind: 'select', opts: YN, ans: 'Yes'}],
+  hint: 'This is the Large Counts condition from LT #2.',
+  sol: '<p><var>np</var> = 500(0.65) = 325 ≥ 10 and <var>n</var>(1 − <var>p</var>) = 500(0.35) = 175 ≥ 10, so the Large Counts condition is met.</p>'});
+add('cyu', 'c4', {num: '4', type: 'num', prompt: 'Use a normal distribution to estimate the probability that 300 or fewer high school students in the sample eat breakfast before going to school.',
+  fields: [{id: 'mean', label: 'Mean =', short: 'mean', ans: 325, tol: 0.001, w: 8},
+    {id: 'sd', label: 'SD =', short: 'SD', ans: Math.sqrt(500 * .65 * .35), tol: 0.04, w: 9, near: [{v: 113.75, tol: 0.1, msg: '113.75 is the variance. Take the square root.'}]},
+    {id: 'z', label: '<var>z</var> =', short: 'z', ans: -2.344, tol: 0.012, w: 8, near: [{v: 2.344, tol: 0.012, msg: 'Check the sign: 300 is below the mean.'}]},
+    {id: 'area', label: 'Area =', short: 'area', ans: 0.00954, tol: 0.0006, w: 10, near: [{v: 0.99046, tol: 0.001, msg: 'That is the area to the right of 300. You want the area to the left.'}]}],
+  hint: 'Mean = <var>np</var>, SD = √(<var>np</var>(1 − <var>p</var>)), <var>z</var> = (300 − mean) ÷ SD.',
+  sol: () => `<p>Mean = <var>np</var> = 500(0.65) = 325 &nbsp; SD = √(500(0.65)(0.35)) = 10.665</p><div class="work"><span><var>z</var> =</span> ${F('300 − 325', '10.665')} <span>= −2.34</span> <span>&nbsp; Area = <b>0.0095</b></span></div><div class="q-chart">${chart({xs: range(280, 370), curve: {mu: 325, sd: 10.665, shade: 300}, noY: true, ticks: [300, 325], h: 150, label: 'Normal curve N(325, 10.665) with the area below 300 shaded'})}</div><p>N(325, 10.665). A similar answer to the binomial result of 0.011.</p>`});
+
+/* homework */
+const T = (group, id, numLabel, tag, prompt, sol, extra = {}) => add(group, id, Object.assign({num: numLabel, tag, type: 'text', min: 15, prompt, sol: `<p>${sol}</p>`}, extra));
+T('hw', 'h1a', 'a', '1a', 'Rolling a fair six-sided die eight times and counting the number of rolls that land on a 5.',
+  '<b>Yes.</b> Each trial has two possible outcomes, success (rolling a 5) or failure (rolling something other than a 5). The rolls are independent, the number of trials is fixed (<var>n</var> = 8) and the probability of success is constant (<var>p</var> = 1/6).', {pick: YN, pickAns: 0});
+T('hw', 'h1b', 'b', '1b', 'Randomly selecting five cards from a standard 52-card deck without replacement and counting the number of cards that are hearts.',
+  '<b>Yes.</b> Each trial has two possible outcomes, success (heart) or failure (not a heart). Although the cards are selected without replacement and thus the selections are not truly independent, the 10% condition is met because 5 ≤ 0.10(52). The number of trials is fixed (<var>n</var> = 5) and the probability of success is constant (<var>p</var> = 0.25).', {pick: YN, pickAns: 0});
+T('hw', 'h1c', 'c', '1c', 'Writing the numbers 1-20 on 20 separate slips of paper, putting them in a hat, and randomly selecting five of them, then counting the number of selected slips (out of 5) with an even number written on them.',
+  '<b>No;</b> the independence condition is not met since the slips are selected without replacement. The 10% condition is not met since 5 > 0.10(20).', {pick: YN, pickAns: 1});
+const okN = v => Number.isInteger(v) && v >= 1 && v <= 27;
+add('hw', 'h2v', {num: '', tag: '2', type: 'num', prompt: 'Give three possible values of <var>n</var> that would allow Calliope to model <var>Y</var> with a binomial distribution.',
+  fields: [{id: 'n1', label: '<var>n</var> =', short: 'n =', test: okN, w: 6}, {id: 'n2', label: '<var>n</var> =', short: 'n =', test: okN, w: 6}, {id: 'n3', label: '<var>n</var> =', short: 'n =', test: okN, w: 6}],
+  validate: v => new Set([v.n1, v.n2, v.n3]).size < 3 ? 'Give three different values.' : '',
+  hint: 'Compare the sample size with 10% of the 274 students.', sol: '<p>Multiple answers possible as long as <var>n</var> ≤ 27.</p>'});
+T('hw', 'h2e', '', '2 (explain)', 'Explain.', 'Since Calliope is sampling students without replacement, the independence condition for a binomial variable is not met, but she can still use a binomial distribution because the sample size is less than 10% of the population: <var>n</var> ≤ 0.10(274) = 27.4.');
+T('hw', 'h3a', 'a', '3a', 'Define the variable of interest and describe how it is distributed.',
+  '<var>X</var> = the number of people out of a random sample of 150 who have traveled outside of the U.S. at least once. <var>X</var> is a binomial random variable because each trial has two possible outcomes, success (have traveled outside of the U.S. at least once) or failure (have not traveled outside of the U.S. at least once), the number of trials is fixed (<var>n</var> = 150), the probability of success is constant (<var>p</var> = 0.76), and we can treat individual observations as independent since the 10% condition is met (150 is less than 10% of all Americans).', {min: 25});
+add('hw', 'h3b', {num: 'b', tag: '3b', type: 'num', prompt: 'Use a binomial distribution to calculate the probability that at most 110 people in the sample have traveled outside of the U.S.',
+  fields: [{id: 'ans', label: 'P(<var>X</var> ≤ 110) =', short: 'P(X ≤ 110) =', ans: cdf(150, .76, 110), tol: 0.0008, w: 10, near: [
+    {v: cdf(150, .76, 109), tol: 0.0008, msg: 'That is P(<var>X</var> ≤ 109). “At most 110” includes 110.'},
+    {v: pmf(150, .76, 110), tol: 0.0008, msg: 'That is P(<var>X</var> = 110). You need the cumulative probability.'}]}],
+  sol: '<p>Binomial distribution with <var>n</var> = 150 and <var>p</var> = 0.76: P(<var>X</var> ≤ 110) = <b>0.2488</b></p>'});
+add('hw', 'h3c', {num: 'c', tag: '3c', type: 'num', prompt: 'Justify why the variable defined in part a can be approximated by a normal distribution. Compute both counts.',
+  fields: [{id: 'np', label: '<var>np</var> =', short: 'np', ans: 114, tol: 0.001, w: 8}, {id: 'nq', label: '<var>n</var>(1 − <var>p</var>) =', short: 'n(1−p)', ans: 36, tol: 0.001, w: 8}],
+  sol: '<p><var>np</var> = 150(0.76) = 114 ≥ 10, <var>n</var>(1 − <var>p</var>) = 150(0.24) = 36 ≥ 10, so the Large Counts condition for using the normal approximation is met.</p>'});
+add('hw', 'h3d', {num: 'd', tag: '3d', type: 'num', prompt: 'What is the mean and standard deviation of the random variable?',
+  fields: [{id: 'mean', label: 'Mean =', short: 'mean', ans: 114, tol: 0.001, w: 8},
+    {id: 'sd', label: 'SD =', short: 'SD', ans: Math.sqrt(150 * .76 * .24), tol: 0.006, w: 9, near: [{v: 27.36, tol: 0.01, msg: '27.36 is the variance. Take the square root.'}]}],
+  sol: '<p>μ<sub><var>X</var></sub> = 114, σ<sub><var>X</var></sub> = 5.231</p>'});
+add('hw', 'h3e', {num: 'e', tag: '3e', type: 'num', prompt: 'Use a normal distribution to estimate the probability that at most 110 people in the sample have traveled outside of the U.S.',
+  fields: [{id: 'z', label: '<var>z</var> =', short: 'z', ans: -0.7647, tol: 0.006, w: 8, near: [{v: 0.7647, tol: 0.006, msg: 'Check the sign: 110 is below the mean.'}]},
+    {id: 'area', label: 'Area =', short: 'area', ans: 0.2222, tol: 0.003, w: 10, near: [{v: 0.7778, tol: 0.003, msg: 'That is the area to the right of 110. You want the area to the left.'}]}],
+  sol: `<div class="work"><span><var>z</var> =</span> ${F('110 − 114', '5.231')} <span>= −0.765,</span> <span>Area = <b>0.222</b></span></div>`});
+T('hw', 'h4a', 'a', '4a', 'Explain why <var>F</var> can be modeled with a binomial distribution, even though the foods are selected without replacement.',
+  'The 10% condition is satisfied since the sample of 200 foods is less than 10% of all foods at Oummu’s large grocery store.');
+add('hw', 'h4b', {num: 'b', tag: '4b', type: 'num', prompt: 'How many foods in a sample of size 200 would you expect to contain trans fat?',
+  fields: [{id: 'ans', label: 'Expected number =', short: '', ans: 54, tol: 0.001, w: 8}], sol: '<p><b>54</b> foods</p>'});
+add('hw', 'h4c', {num: 'c', tag: '4c', type: 'num', prompt: 'In repeated samples of size 200, by how much would you expect the number of foods containing trans fat to typically vary from the expected number calculated in part b?',
+  fields: [{id: 'ans', label: 'Typical variation =', short: '', ans: Math.sqrt(200 * .27 * .73), tol: 0.03, w: 8, near: [{v: 39.42, tol: 0.01, msg: '39.42 is the variance. Take the square root.'}]}],
+  hint: '“Typically vary from the expected number” describes the standard deviation.', sol: '<p><b>6.28</b> foods</p>'});
+T('hw', 'h4d', 'd', '4d', 'Describe the shape of the distribution of <var>F</var>. Give a reason for your answer.',
+  '<var>F</var> is approximately normal since the Large Counts condition has been satisfied: <var>np</var> = 54 ≥ 10 and <var>n</var>(1 − <var>p</var>) = 146 ≥ 10.', {pick: ['Skewed right', 'Skewed left', 'Approximately normal'], pickAns: 2});
+add('hw', 'h4e', {num: 'e', tag: '4e', type: 'num', prompt: 'Suppose that Oummu found 74 food items in her sample to contain trans fat. If the true proportion of foods containing trans fat is actually 0.27, what is the probability of getting Oummu’s result or greater? Use a normal approximation.',
+  fields: [{id: 'ans', label: 'P(<var>F</var> ≥ 74) ≈', short: 'P(F ≥ 74) ≈', ans: 0.000723, tol: 0.00015, w: 10, near: [{v: 0.99928, tol: 0.0006, msg: 'That is the area below 74. “Oummu’s result or greater” is the area to the right.'}]}],
+  hint: 'Find <var>z</var> for 74 using the mean and standard deviation from parts b and c, then the area to the right.', sol: '<p><b>0.0007</b></p>'});
+T('hw', 'h4f', 'f', '4f', 'Does Oummu have convincing statistical evidence that the true proportion of foods with trans fat at her grocery store is actually higher than 0.27? Explain.',
+  '<b>Yes,</b> there is convincing statistical evidence that the true proportion of foods with trans fat at her grocery store is actually higher than 0.27. If the true proportion of foods with trans fat is 0.27, the probability of getting 74 foods or greater containing trans fat in a sample of size 200 is 0.0007, which is less than 0.05.', {pick: YN, pickAns: 0});
+T('hw', 'h5a', 'a', '5a', 'Consider a binomial random variable <var>X</var> with <var>n</var> = 20 and <var>p</var> = 0.03. The probability distribution of <var>X</var> is shown. Explain why a very small value of <var>p</var> with an <var>n</var> that isn’t large enough gives a distribution that is not approximately normal.',
+  'For very small values of <var>p</var>, the distribution will be skewed right, since probabilities will be high for values of <var>X</var> close to 0 (a peak in the distribution), but quickly decrease for larger values of <var>X</var>. Probabilities for large values of <var>X</var> will be approximately 0.', {chart: () => binom(20, .03, 0, 20, {tick: 2, label: 'Binomial distribution with n = 20 and p = 0.03'})});
+T('hw', 'h5b', 'b', '5b', 'Consider a binomial random variable <var>Y</var> with <var>n</var> = 5 and <var>p</var> = 0.35. The probability distribution of <var>Y</var> is shown. Explain why a very small value of <var>n</var> gives a distribution that is nonnormal.',
+  'For very small values of <var>n</var>, the distribution may be skewed left, skewed right, or roughly symmetric but since there are relatively few possible values for <var>X</var>, the distribution will not have the smooth shape of a normal curve.', {chart: () => binom(5, .35, 0, 5, {label: 'Binomial distribution with n = 5 and p = 0.35'})});
+T('hw', 'h5c', 'c', '5c', 'Consider a binomial random variable <var>Z</var> with <var>n</var> = 20 and <var>p</var> = 0.95. The probability distribution of <var>Z</var> is shown. Explain why a very large value of <var>p</var> with an <var>n</var> that isn’t large enough would give a distribution that is not approximately normal.',
+  'For very large values of <var>p</var>, the distribution will be skewed left, since probabilities will be high for values of <var>X</var> close to <var>n</var> (a peak in the distribution) but quickly decrease for values of <var>X</var> further from <var>n</var>. Probabilities for small values of <var>X</var> will be approximately 0.', {chart: () => binom(20, .95, 0, 20, {tick: 2, label: 'Binomial distribution with n = 20 and p = 0.95'})});
+T('hw', 'h5d', 'd', '5d', 'Why do you think the Large Counts condition requires that both <var>np</var> ≥ 10 and <var>n</var>(1 − <var>p</var>) ≥ 10?',
+  'The product <var>np</var> will be sufficiently large only if both <var>n</var> and <var>p</var> are sufficiently large (as shown in parts a and b). The additional condition of <var>n</var>(1 − <var>p</var>) ≥ 10 rules out very large values of <var>p</var> (as shown in part c) since large values of <var>p</var> make the quantity (1 − <var>p</var>) very small.');
+T('hw', 'h5e', 'e', '5e', 'Consider a binomial random variable <var>G</var> with a sample size of <var>n</var> = 30. Which of the following values of <var>p</var> would produce a probability distribution that most resembles a normal distribution: <var>p</var> = 0.01, <var>p</var> = 0.20, <var>p</var> = 0.5, <var>p</var> = 0.80, or <var>p</var> = 0.99? Explain.',
+  '<b><var>p</var> = 0.5</b> because the expected number of successes (15) and failures (15) are both greater than or equal to 10 in this scenario, which is not the case for any of the other possibilities.', {pick: ['0.01', '0.20', '0.5', '0.80', '0.99'], pickAns: 2});
+add('hw', 'h6', {num: '6', tag: '6', type: 'mc', prompt: 'Of the Fortune 500 companies (the top 500 US companies with the highest revenue), 10.6% are run by female CEOs. Suppose we choose a random sample of 30 companies from this list and count the number of companies in the sample that have female CEOs. Is the random variable of interest binomial with <var>n</var> = 30 and <var>p</var> = 0.106?',
+  opts: [{t: 'Yes, because <var>n</var>(1 − <var>p</var>) ≥ 10.', why: '<var>n</var>(1 − <var>p</var>) ≥ 10 is half of the Large Counts condition. It decides whether a Normal curve fits, not whether the variable is binomial.'},
+    {t: 'No, because the expected number of female CEOs in the sample is less than 10.', why: '<var>np</var> = 3.18 is less than 10, but that only rules out a Normal approximation. The variable can still be binomial.'},
+    {t: 'No, because the number of trials is not fixed.', why: 'The number of trials is fixed at 30.'},
+    {t: 'Yes, because the sample size is less than 10% of the population.', ok: 1, why: '30 ≤ 0.10(500) = 50, so the 10% condition is met.'}]});
+add('hw', 'h7', {num: '7', tag: '7', type: 'mc', grid: true, prompt: 'Let <var>X</var> be a binomial random variable with <var>n</var> = 50 and <var>p</var> = 0.40. Which of the following graphs represents the probability distribution of <var>X</var>?',
+  opts: [{chart: () => ({xs: range(1, 10), ps: range(1, 10).map(k => 0.4 * 0.6 ** (k - 1)), tick: 2, xlabel: '# of Successes', label: 'Graph A: tallest bar at 1, shrinking steadily to the right'}), why: 'This graph peaks at 1 and is strongly skewed right. With <var>np</var> = 20 and <var>n</var>(1 − <var>p</var>) = 30, <var>X</var> should be roughly symmetric.'},
+    {chart: () => binom(50, .4, 0, 50, {label: 'Graph B: bell shape centered at 20'}), ok: 1, why: 'Centered at <var>np</var> = 50(0.40) = 20 and approximately normal.'},
+    {chart: () => binom(50, .5, 0, 50, {label: 'Graph C: bell shape centered at 25'}), why: 'This graph is centered at 25. The mean of <var>X</var> is <var>np</var> = 50(0.40) = 20.'},
+    {chart: () => binom(50, .6, 0, 50, {label: 'Graph D: bell shape centered at 30'}), why: 'This graph is centered at 30. The mean of <var>X</var> is <var>np</var> = 50(0.40) = 20.'}]});
+
+/* ---------- state ---------- */
+const KEY = 'lesson48-v1', CODE = 'lime2021';
+const STEPS = [{k: 'Activity', g: ['act1', 'act2']}, {k: 'QuickNotes', g: []}, {k: 'Notes check', g: ['notes']}, {k: 'Check', g: ['cyu']}, {k: 'Homework', g: ['hw']}];
+let S = {q: {}, step: 0, copied: false, teacher: false, name: '', curve: false}, wasAll = null;
+try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.q) S = Object.assign(S, r); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id){ return S.q[id] || (S.q[id] = {status: 'open', tries: 0, vals: {}, wrong: []}); }
+const resolved = id => st(id).status !== 'open';
+const groupDone = g => ORDER[g].every(resolved);
+const stepDone = i => i === 1 ? S.copied : STEPS[i].g.every(groupDone);
+const unlocked = i => S.teacher || range(0, i - 1).every(stepDone);
+const LET = 'ABCDE';
+
+/* ---------- rendering questions ---------- */
+function fieldHTML(q, s, f, done){
+  const v = s.vals[f.id] ?? '', mark = s.marks && f.id in s.marks ? (s.marks[f.id] ? ' ok' : ' no') : '';
+  const lab = `aria-label="${esc((f.short || f.id) + ' for question ' + (q.tag || q.num))}"`;
+  if (f.kind === 'select') return `<select class="in${mark}" id="f-${q.id}-${f.id}" data-qid="${q.id}" data-f="${f.id}" ${lab} ${done ? 'disabled' : ''}><option value="">Choose</option>${f.opts.map(o => `<option${v === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+  return `<input class="in${mark}" id="f-${q.id}-${f.id}" data-qid="${q.id}" data-f="${f.id}" ${lab} inputmode="decimal" autocomplete="off" style="width:${f.w || 8}ch" value="${esc(v)}" ${done ? 'disabled' : ''}>`;
+}
+function segHTML(q, cur, choices, act, i, done){
+  return `<span class="seg">${choices.map((c, k) => `<button type="button" class="${cur === k ? 'on' : ''}" aria-pressed="${cur === k}" data-act="${act}" data-qid="${q.id}" data-i="${i}" data-c="${k}" ${done ? 'disabled' : ''}>${c}</button>`).join('')}</span>`;
+}
+function renderQ(id){
+  const q = Q[id], s = st(id), el = $(`[data-q="${id}"]`);
+  if (!el) return;
+  const done = s.status !== 'open';
+  let h = `<div class="q-num">${q.num}</div><div class="q-body"><div class="q-prompt">${q.prompt}</div>`;
+  if (q.chart) h += `<div class="q-chart">${chart(q.chart())}</div>`;
+  if (q.type === 'mc') {
+    h += `<div class="opts${q.grid ? ' grid' : ''}">` + q.opts.map((o, i) => {
+      const wrong = s.wrong.includes(i), right = done && o.ok;
+      return `<button type="button" class="opt${wrong ? ' wrong' : ''}${right ? ' right' : ''}" data-act="opt" data-qid="${id}" data-i="${i}" ${wrong || done ? 'disabled' : ''}><span class="lt">${LET[i]}</span><span>${o.chart ? chart(Object.assign({h: 200}, o.chart())) : o.t}</span></button>`;
+    }).join('') + '</div>';
+  } else if (q.type === 'num') {
+    if (q.layout) h += `<div class="work">${q.layout.replace(/\{(\w+)\}/g, (_, k) => fieldHTML(q, s, q.fields.find(f => f.id === k), done))}</div>`;
+    else h += `<div class="fields">${q.fields.map(f => `<div class="field"><label for="f-${id}-${f.id}">${f.label}</label>${fieldHTML(q, s, f, done)}</div>`).join('')}</div>`;
+  } else if (q.type === 'toggle') {
+    h += `<div class="fields">${q.items.map((it, i) => `<div class="tog${s.marks && i in s.marks ? (s.marks[i] ? ' ok' : ' no') : ''}"><span>${it.label}</span>${segHTML(q, s.vals[i], q.choices, 'tog', i, done)}</div>`).join('')}</div>`;
+  } else if (q.type === 'text') {
+    if (q.pick) h += `<div>${segHTML(q, s.pick, q.pick, 'pick', 0, done)}</div>`;
+    h += `<textarea data-qid="${id}" aria-label="Your answer to question ${esc(q.tag || q.num)}" placeholder="${q.pick ? 'Give your reason in a full sentence.' : 'Write your answer in full sentences.'}" ${done ? 'readonly' : ''}>${esc(s.text || '')}</textarea>`;
+  }
+  if (!done && q.type !== 'mc') {
+    h += `<div class="row"><button type="button" class="btn primary" data-act="${q.type === 'text' ? 'compare' : 'check'}" data-qid="${id}">${q.type === 'text' ? 'Compare with the answer key' : 'Check'}</button>`;
+    if (s.tries >= 2) h += `<button type="button" class="btn" data-act="reveal" data-qid="${id}">Show the solution</button>`;
+    h += '</div>';
+  }
+  let fb = '';
+  if (s.status === 'correct') fb = `<div class="fb good"><b>Correct</b>${s.tries > 1 ? ` on try ${s.tries}` : ' on the first try'}.${q.type === 'mc' ? ' ' + q.opts.find(o => o.ok).why : ''}</div>`;
+  else if (s.status === 'missed') fb = `<div class="fb bad"><b>Not this time.</b> The answer key chooses “${q.pick[q.pickAns]}”. Read its reasoning below and fix your notes.</div>`;
+  else if (s.status === 'revealed') fb = `<div class="fb"><b>Solution shown.</b> Work through it line by line before you move on.</div>`;
+  else if (s.status === 'done') fb = `<div class="fb"><b>Saved.</b> Compare your answer with the key. Add anything you missed to your notebook.</div>`;
+  else if (s.fb) fb = `<div class="fb ${s.fb.kind}">${s.fb.msg}</div>`;
+  h += `<div role="status">${fb}</div>`;
+  if (done && q.sol) h += `<div class="sol"><span class="tag">Answer key</span>${typeof q.sol === 'function' ? q.sol() : q.sol}</div>`;
+  el.innerHTML = h + '</div>';
+  el.className = 'q ' + s.status + (el.classList.contains('sub') ? ' sub' : '');
+}
+
+function check(id){
+  const q = Q[id], s = st(id);
+  if (q.type === 'num') {
+    const vals = {};
+    for (const f of q.fields) {
+      const raw = String(s.vals[f.id] ?? '').trim();
+      if (raw === '') { s.fb = {kind: '', msg: 'Fill in every blank first.'}; return; }
+      vals[f.id] = f.kind === 'select' ? raw : num(raw);
+      if (f.kind !== 'select' && !isFinite(vals[f.id])) { s.fb = {kind: '', msg: 'Use numbers only, like 0.0126 or 1,999.'}; return; }
+    }
+    if (q.validate) { const msg = q.validate(vals); if (msg) { s.fb = {kind: '', msg}; return; } }
+    s.marks = {}; let ok = 0; const notes = [];
+    for (const f of q.fields) {
+      const v = vals[f.id];
+      const good = f.kind === 'select' ? v === f.ans : f.test ? f.test(v) : Math.abs(v - f.ans) <= (f.tol ?? 1e-9);
+      s.marks[f.id] = good;
+      if (good) ok++;
+      else if (f.near) { const hit = f.near.find(n => Math.abs(v - n.v) <= n.tol); if (hit) notes.push(hit.msg); }
+    }
+    s.tries++;
+    if (ok === q.fields.length) { s.status = 'correct'; s.fb = null; }
+    else s.fb = {kind: 'bad', msg: (q.fields.length > 1 ? `<b>${ok} of ${q.fields.length} blanks are right.</b> ` : '<b>Not yet.</b> ') + (notes.length ? notes.join(' ') : q.hint ? q.hint : 'Check your work and try again.')};
+  } else if (q.type === 'toggle') {
+    if (q.items.some((_, i) => s.vals[i] == null)) { s.fb = {kind: '', msg: 'Make a choice on every row first.'}; return; }
+    s.marks = {}; let ok = 0;
+    q.items.forEach((it, i) => { s.marks[i] = s.vals[i] === it.ans; if (s.marks[i]) ok++; });
+    s.tries++;
+    if (ok === q.items.length) { s.status = 'correct'; s.fb = null; }
+    else s.fb = {kind: 'bad', msg: `<b>${ok} of ${q.items.length} rows are right.</b> ${q.hint || ''}`};
+  }
+}
+function compare(id){
+  const q = Q[id], s = st(id), len = (s.text || '').trim().length;
+  if (q.pick && s.pick == null) { s.fb = {kind: '', msg: 'Choose an answer first.'}; return; }
+  if (len < (q.min || 15)) { s.fb = {kind: '', msg: 'Write a complete answer before you see the key.'}; return; }
+  s.tries = 1; s.fb = null;
+  s.status = q.pick ? (s.pick === q.pickAns ? 'correct' : 'missed') : 'done';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.qid, q = Q[id], s = st(id), act = b.dataset.act, i = +b.dataset.i, c = +b.dataset.c;
+  if (s.status !== 'open') return;
+  if (act === 'opt') {
+    s.tries++;
+    if (q.opts[i].ok) { s.status = 'correct'; s.fb = null; }
+    else { s.wrong.push(i); s.fb = {kind: 'bad', msg: `<b>Not ${LET[i]}.</b> ${q.opts[i].why}`}; }
+  }
+  else if (act === 'tog') { s.vals[i] = c; if (s.marks) delete s.marks[i]; s.fb = null; }
+  else if (act === 'pick') { s.pick = c; s.fb = null; }
+  else if (act === 'check') check(id);
+  else if (act === 'compare') compare(id);
+  else if (act === 'reveal') { s.status = 'revealed'; s.fb = null; }
+  save(); renderQ(id); refresh();
+  if (act === 'check' && s.status === 'open') { const bad = $(`[data-q="${id}"] .in.no`); if (bad) bad.focus(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target, id = t.dataset && t.dataset.qid; if (!id) return;
+  const s = st(id);
+  if (t.tagName === 'TEXTAREA') s.text = t.value;
+  else { s.vals[t.dataset.f] = t.value; if (s.marks) delete s.marks[t.dataset.f]; t.classList.remove('ok', 'no'); }
+  save(); renderSummary();
+});
+
+/* ---------- steps ---------- */
+function renderSteps(){
+  $('#steps').innerHTML = STEPS.map((x, i) => {
+    const lock = !unlocked(i), cur = S.step === i, done = stepDone(i);
+    return `<button type="button" data-step="${i}" class="${cur ? 'cur' : ''}${done ? ' done' : ''}${lock ? ' locked' : ''}" ${cur ? 'aria-current="step"' : ''} ${lock ? 'aria-disabled="true"' : ''} title="${lock ? 'Finish the earlier steps first' : x.k}"><span class="n">${done && !cur ? '✓' : i + 1}</span><span class="l">${x.k}${lock ? '<span class="sr"> (locked)</span>' : ''}</span></button>`;
+  }).join('');
+}
+const NEXT = ['QuickNotes', 'the notes check', 'Check Your Understanding', 'the homework'];
+function refresh(){
+  renderSteps();
+  $$('[data-next]').forEach(el => {
+    const i = +el.dataset.next, done = stepDone(i);
+    let left;
+    if (i === 1) left = 'Tick the box when your notes are copied.';
+    else { const n = STEPS[i].g.flatMap(g => ORDER[g]).filter(id => !resolved(id)).length; left = `${n} question${n === 1 ? '' : 's'} left in this step.`; }
+    el.innerHTML = `<span>${done ? 'This step is finished.' : left}</span><button type="button" class="btn primary" data-step="${i + 1}" ${done || S.teacher ? '' : 'disabled'}>Continue to ${NEXT[i]}</button>`;
+  });
+  const p2 = S.teacher || groupDone('act1'), was = $('#part2').hidden;
+  $('#part2').hidden = !p2; $('#part2lock').hidden = p2;
+  $('#deb10').hidden = !(resolved('a4') || S.teacher);
+  $('#debLC').hidden = !(resolved('a8') || S.teacher);
+  const curveOK = resolved('a7') || S.teacher;
+  $('#curveWrap').hidden = !curveOK;
+  if (resolved('a8') && !S.curveAuto) { S.curve = true; S.curveAuto = true; save(); }
+  $('#curveOn').checked = !!S.curve;
+  $('#legHi').hidden = !resolved('a5');
+  renderChart2();
+  if (was && p2) drawBins();
+  renderSummary();
+  const all = range(0, 4).every(stepDone), left = Object.keys(Q).filter(id => !resolved(id)).length + (S.copied ? 0 : 1);
+  $('#finish').hidden = !all;
+  $('#pdfNote').textContent = all ? '' : `${left} part${left === 1 ? ' of the lesson is' : 's of the lesson are'} not finished yet. You can download now, but the PDF will show what is missing.`;
+  if (wasAll === false && all) setTimeout(() => $('#finish').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}), 60);
+  wasAll = all;
+}
+function go(i){
+  if (i > 4 || !unlocked(i)) return;
+  S.step = i; save();
+  $$('main > .step').forEach((el, k) => el.hidden = k !== i);
+  refresh(); drawBins();
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b && !b.disabled) go(+b.dataset.step); });
+$('#copied').addEventListener('change', e => { S.copied = e.target.checked; save(); refresh(); });
+
+/* ---------- simulation: the bin ---------- */
+const NBIN = 10000, NGREEN = 2000, bin = new Uint8Array(NBIN);
+for (let i = 0; i < NBIN; i++) bin[i] = i < NGREEN ? 0 : 1 + (i % 4);
+for (let i = NBIN - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = bin[i]; bin[i] = bin[j]; bin[j] = t; }
+const CNAME = ['green', 'red', 'orange', 'yellow', 'purple'];
+function pick(k){ const set = new Set(); while (set.size < k) set.add(Math.floor(Math.random() * NBIN)); return [...set]; }
+function drawBin(cv, picked, ring){
+  const css = cv.clientWidth; if (!css) return;
+  const cs = getComputedStyle(document.documentElement), col = CNAME.map(n => cs.getPropertyValue('--c-' + n).trim());
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(css * dpr);
+  cv.width = cv.height = W;
+  const c = cv.getContext('2d'), cell = W / 100, r = cell * 0.42, set = new Set(picked);
+  for (let k = 0; k < 5; k++) {
+    c.fillStyle = col[k]; c.beginPath();
+    for (let i = 0; i < NBIN; i++) { if (bin[i] !== k || set.has(i)) continue; const x = (i % 100 + .5) * cell, y = ((i / 100 | 0) + .5) * cell; c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); }
+    c.fill();
+  }
+  c.strokeStyle = cs.getPropertyValue('--ink').trim(); c.lineWidth = Math.max(1.5, cell * 0.45);
+  for (const i of picked) { const x = (i % 100 + .5) * cell, y = ((i / 100 | 0) + .5) * cell; c.beginPath(); c.arc(x, y, cell * ring, 0, 6.2832); c.stroke(); }
+}
+let hand5 = [], hand100 = [];
+function drawBins(){ drawBin($('#bin1'), hand5, 2.6); drawBin($('#bin2'), hand100, 1.5); }
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawBins, 150); });
+function seqGreens(k){ let g = 0, gl = NGREEN, tl = NBIN; for (let i = 0; i < k; i++) { if (Math.random() < gl / tl) { g++; gl--; } tl--; } return g; }
+
+const tally5 = [0, 0, 0, 0, 0, 0];
+const ORD = ['1st', '2nd', '3rd', '4th', '5th'];
+function renderSim1(){
+  $('#hand1').innerHTML = hand5.map(i => `<span class="candy k${bin[i]}" title="${CNAME[bin[i]]}"></span>`).join('');
+  let gl = NGREEN, tl = NBIN, rows = '';
+  hand5.forEach((i, k) => {
+    rows += `<tr><td>${ORD[k]}</td><td>${nf(gl)} ÷ ${nf(tl)}</td><td>${(gl / tl).toFixed(4)}</td><td><span class="dot k${bin[i]}"></span>${CNAME[bin[i]]}</td></tr>`;
+    if (bin[i] === 0) gl--; tl--;
+  });
+  $('#draws1').innerHTML = `<thead><tr><th>Draw</th><th>Green left ÷ Skittles left</th><th>Chance of green</th><th>Got</th></tr></thead><tbody>${rows}</tbody>`;
+  const tot = tally5.reduce((a, b) => a + b, 0);
+  $('#tally1').innerHTML = `<thead><tr><th>Green in the handful</th>${range(0, 5).map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody><tr><td>Handfuls</td>${tally5.map(v => `<td>${nf(v)}</td>`).join('')}</tr></tbody>`;
+  $('#read1').innerHTML = `All 5 green: <b>${nf(tally5[5])}</b> of ${nf(tot)} handful${tot === 1 ? '' : 's'}.`;
+}
+function grab5(){ hand5 = pick(5); tally5[hand5.filter(i => bin[i] === 0).length]++; renderSim1(); drawBin($('#bin1'), hand5, 2.6); }
+$('#g5').onclick = grab5;
+$('#g5k').onclick = () => { for (let i = 0; i < 1000; i++) tally5[seqGreens(5)]++; renderSim1(); };
+$('#g5m').onclick = () => { for (let i = 0; i < 100000; i++) tally5[seqGreens(5)]++; renderSim1(); };
+
+const count100 = {}; let tot100 = 0, last100 = null;
+function renderChart2(){
+  const dots = {}; if (tot100) for (const k in count100) dots[k] = count100[k] / tot100;
+  $('#chart2').innerHTML = chart({xs: range(0, 40), ps: range(0, 40).map(k => pmf(100, .2, k)), xlabel: 'Number of green', h: 250,
+    hi: resolved('a5') ? x => x <= 11 : null, dots, curve: S.curve ? {mu: 20, sd: 4, shade: resolved('a8') ? 11 : null} : null,
+    label: 'Binomial distribution of the number of green Skittles in a handful of 100, centered at 20'});
+  let low = 0; for (const k in count100) if (+k <= 11) low += count100[k];
+  $('#read2').innerHTML = tot100
+    ? `Last handful: <b>${last100}</b> green. Handfuls so far: <b>${nf(tot100)}</b>. With at most 11 green: <b>${nf(low)}</b> (${(100 * low / tot100).toFixed(2)}%).`
+    : '100 Skittles is 1% of the bin. Grab a handful and count the green ones.';
+}
+function grab100(){ hand100 = pick(100); last100 = hand100.filter(i => bin[i] === 0).length; count100[last100] = (count100[last100] || 0) + 1; tot100++; renderChart2(); drawBin($('#bin2'), hand100, 1.5); }
+$('#g100').onclick = grab100;
+$('#g100k').onclick = () => { for (let i = 0; i < 1000; i++) { last100 = seqGreens(100); count100[last100] = (count100[last100] || 0) + 1; tot100++; } renderChart2(); };
+$('#curveOn').addEventListener('change', e => { S.curve = e.target.checked; S.curveAuto = true; save(); renderChart2(); });
+
+(function cmp(){
+  const big = range(0, 4).map(i => ((2000 - i) / (10000 - i)).toFixed(4)), small = range(0, 4).map(i => ((4 - i) / (20 - i)).toFixed(3));
+  $('#cmp10').innerHTML = `<thead><tr><th>Draw</th>${ORD.map(o => `<th>${o}</th>`).join('')}</tr></thead><tbody><tr><td>Bin of 10,000 (2,000 green)</td>${big.map(v => `<td>${v}</td>`).join('')}</tr><tr><td>Bin of 20 (4 green)</td>${small.map(v => `<td>${v}</td>`).join('')}</tr></tbody>`;
+})();
+
+/* ---------- Large Counts explorer ---------- */
+function renderEx(){
+  const n = +$('#exN').value, p = +$('#exP').value, mu = n * p, sd = Math.sqrt(n * p * (1 - p));
+  $('#exNv').textContent = n; $('#exPv').textContent = p.toFixed(2);
+  let a = Math.max(0, Math.floor(mu - 4.5 * sd)), b = Math.min(n, Math.ceil(mu + 4.5 * sd));
+  if (b - a < 12) { a = Math.max(0, Math.min(a, n - 12)); b = Math.min(n, a + 12); }
+  $('#chartEx').innerHTML = chart({xs: range(a, b), ps: range(a, b).map(k => pmf(n, p, k)), curve: {mu, sd}, xlabel: 'Number of successes', h: 240,
+    label: `Binomial distribution with n = ${n} and p = ${p.toFixed(2)} with a Normal curve on top`});
+  const s1 = mu >= 10 - 1e-9, s2 = n - mu >= 10 - 1e-9, r = x => +x.toFixed(2);
+  $('#exVerdict').innerHTML = `<span class="pill ${s1 ? 'ok' : 'no'}">np = ${r(mu)} ${s1 ? '≥' : '<'} 10</span><span class="pill ${s2 ? 'ok' : 'no'}">n(1 − p) = ${r(n - mu)} ${s2 ? '≥' : '<'} 10</span><span class="pill ${s1 && s2 ? 'ok' : 'no'}">Large Counts ${s1 && s2 ? 'met' : 'not met'}</span>`;
+}
+$('#exN').addEventListener('input', renderEx); $('#exP').addEventListener('input', renderEx);
+document.addEventListener('click', e => { const b = e.target.closest('[data-preset]'); if (!b) return; const [n, p] = b.dataset.preset.split(','); $('#exN').value = n; $('#exP').value = p; renderEx(); });
+
+/* ---------- calculator ---------- */
+function calc(){
+  const n = num($('#cbn').value), p = num($('#cbp').value), k = num($('#cbk').value);
+  $('#cbo').innerHTML = Number.isInteger(n) && n > 0 && n <= 5000 && p >= 0 && p <= 1 && Number.isInteger(k) && k >= 0 && k <= n
+    ? `P(X = ${k}) = ${pmf(n, p, k).toFixed(4)}<br>P(X ≤ ${k}) = ${cdf(n, p, k).toFixed(4)}<br>P(X ≥ ${k}) = ${(1 - cdf(n, p, k - 1)).toFixed(4)}`
+    : 'Enter whole numbers for n and k (k from 0 to n) and a p between 0 and 1.';
+  const m = num($('#cnm').value), s = num($('#cns').value), lo = $('#cnl').value.trim(), hi = $('#cnu').value.trim();
+  const zl = lo === '' ? -Infinity : (num(lo) - m) / s, zh = hi === '' ? Infinity : (num(hi) - m) / s;
+  const A = z => z === Infinity ? 1 : z === -Infinity ? 0 : ncdf(z);
+  $('#cno').innerHTML = isFinite(m) && s > 0 && !isNaN(zl) && !isNaN(zh) && zh >= zl
+    ? `Area = ${(A(zh) - A(zl)).toFixed(4)}` + (isFinite(zh) && !isFinite(zl) ? `<br>z = ${zh.toFixed(2)}` : isFinite(zl) && !isFinite(zh) ? `<br>z = ${zl.toFixed(2)}` : '')
+    : 'Enter a mean, a positive SD, and at least one bound.';
+}
+$$('#calc input').forEach(i => i.addEventListener('input', calc));
+$('#calcBtn').onclick = () => { const c = $('#calc'); c.hidden = !c.hidden; $('#calcBtn').setAttribute('aria-expanded', String(!c.hidden)); $('#calcBtn').textContent = c.hidden ? 'Calculator' : 'Close calculator'; };
+
+/* ---------- summary ---------- */
+const statusTag = s => ({open: 'not checked yet', correct: s.tries > 1 ? `correct on try ${s.tries}` : 'correct on first try', revealed: `solution shown after ${s.tries} tries`, missed: 'choice did not match the answer key', done: 'written answer, self-checked against the key'}[s.status]);
+function describe(q, s){
+  let a = '';
+  if (q.type === 'num') a = q.fields.map(f => ((f.short || '') + ' ' + (String(s.vals[f.id] ?? '').trim() || '—')).trim()).join(', ');
+  else if (q.type === 'mc') a = s.status === 'correct' ? 'chose ' + LET[q.opts.findIndex(o => o.ok)] + (s.wrong.length ? ' after trying ' + s.wrong.map(i => LET[i]).join(', ') : '') : s.wrong.length ? 'tried ' + s.wrong.map(i => LET[i]).join(', ') : '—';
+  else if (q.type === 'text') a = (q.pick && s.pick != null ? q.pick[s.pick] + '. ' : '') + ((s.text || '').trim() || '—');
+  return `${q.tag}. ${a}  [${statusTag(s)}]`;
+}
+function summaryText(){
+  const line = (name, ids) => { const d = ids.filter(resolved).length, f = ids.filter(id => st(id).status === 'correct' && st(id).tries === 1).length; return `${name}: ${d} of ${ids.length} done, ${f} correct on the first try`; };
+  return ['Lesson 4.8 – Conditions for Inference', 'Name: ' + (S.name.trim() || '(not entered)'), '',
+    line('Activity', [...ORDER.act1, ...ORDER.act2]), 'QuickNotes copied: ' + (S.copied ? 'yes' : 'no'), line('Notes check', ORDER.notes), line('Check Your Understanding', ORDER.cyu), line('Homework', ORDER.hw), '',
+    'Homework responses', ...ORDER.hw.map(id => describe(Q[id], st(id)))].join('\n');
+}
+function renderSummary(){ $('#sum').textContent = summaryText(); }
+$('#sname').value = S.name;
+$('#sname').addEventListener('input', e => { S.name = e.target.value; save(); renderSummary(); });
+$('#copySum').onclick = () => {
+  const text = summaryText() + '\n\nCopied ' + new Date().toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'});
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#sum')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyMsg').textContent = 'Could not copy automatically. The summary is selected: press Ctrl+C or ⌘C.'; };
+  try { navigator.clipboard.writeText(text).then(() => { $('#copyMsg').textContent = 'Summary copied. Paste it where your teacher collects work.'; }, fallback); } catch (e) { fallback(); }
+};
+
+/* ---------- PDF of the student's work (built here, no library) ---------- */
+const HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const PDFMAP = {'≤': '<=', '≥': '>=', '−': '-', '–': '-', '—': '-', '√': 'sqrt', '→': '->', 'μ': 'mu', 'σ': 'sigma', 'π': 'pi', '“': '"', '”': '"', '‘': "'", '’': "'", '…': '...', '≈': '~', '≠': '!=', '∞': 'infinity', 'Ł': 'L', 'ł': 'l', 'Đ': 'D', 'đ': 'd', 'ı': 'i'};
+function pdfSafe(s){
+  return String(s ?? '').replace(/[^\x00-\xff]/g, c => PDFMAP[c] ?? c.normalize('NFKD').replace(/[̀-ͯ]/g, ''))
+    .replace(/[\t\xa0]/g, ' ').replace(/[^\n\x20-\x7e\xa1-\xff]/g, '?');
+}
+const tw = (s, size, bold) => { let w = 0; for (let i = 0; i < s.length; i++) w += HW[s.charCodeAt(i) - 32] ?? 600; return w * size / 1000 * (bold ? 1.08 : 1); };
+function wrapText(str, size, maxW, bold){
+  const out = [];
+  for (const raw of str.split('\n')) {
+    let cur = '';
+    for (let w of raw.split(/ +/)) {
+      if (!w) continue;
+      while (tw(w, size, bold) > maxW) { let k = w.length; while (k > 1 && tw(w.slice(0, k), size, bold) > maxW) k--; if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, k)); w = w.slice(k); }
+      const t = cur ? cur + ' ' + w : w;
+      if (tw(t, size, bold) > maxW) { out.push(cur); cur = w; } else cur = t;
+    }
+    out.push(cur);
+  }
+  return out;
+}
+function strip(h){ const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); }
+function nameImage(name){
+  const k = 3, size = 12 * k, c = document.createElement('canvas'), x = c.getContext('2d'), font = `bold ${size}px Arial, Helvetica, sans-serif`;
+  x.font = font;
+  const w = Math.min(1500, Math.ceil(x.measureText(name).width) + 6), h = Math.ceil(size * 1.5), base = Math.round(size * 0.36);
+  c.width = w; c.height = h;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#000'; x.font = font; x.fillText(name, 3, h - base);
+  const d = x.getImageData(0, 0, w, h).data; let data = '';
+  for (let i = 0; i < d.length; i += 4) data += String.fromCharCode(d[i]);
+  return {w, h, k, data, base: base / k};
+}
+function workLines(q, s){
+  if (q.type === 'num') return [q.fields.map(f => `${strip(f.label || f.short || '')} ${String(s.vals[f.id] ?? '').trim() || '(blank)'}`.trim()).join(';   ')];
+  if (q.type === 'mc') {
+    const o = [], ok = q.opts.findIndex(x => x.ok);
+    if (s.wrong.length) o.push('Tried first: ' + s.wrong.map(i => LET[i]).join(', '));
+    if (s.status === 'correct') o.push('Chose ' + LET[ok] + (q.opts[ok].t ? ': ' + strip(q.opts[ok].t) : ''));
+    return o.length ? o : ['(not answered)'];
+  }
+  if (q.type === 'toggle') return q.items.map((it, i) => `${strip(it.label)}: ${s.vals[i] == null ? '(blank)' : q.choices[s.vals[i]]}`);
+  const o = [];
+  if (q.pick) o.push('Choice: ' + (s.pick == null ? '(none)' : q.pick[s.pick]));
+  o.push((s.text || '').trim() || '(no written answer)');
+  return o;
+}
+function buildPDF(){
+  const PW = 612, PH = 792, M = 54, CW = PW - 2 * M, pages = [], pesc = t => t.replace(/[\\()]/g, '\\$&');
+  let ops = [], y = PH - M;
+  const newPage = () => { pages.push(ops); ops = []; y = PH - M; };
+  const need = h => { if (y - h < M + 14) newPage(); };
+  const para = (str, o = {}) => {
+    const size = o.size || 10, font = o.font || 'F1', ind = o.indent || 0, lh = size * 1.4;
+    for (const ln of wrapText(pdfSafe(str), size, CW - ind, font === 'F2')) {
+      need(lh); y -= lh;
+      ops.push(`BT /${font} ${size} Tf ${o.gray ?? 0} g ${(M + ind).toFixed(1)} ${y.toFixed(1)} Td (${pesc(ln)}) Tj ET`);
+    }
+    y -= o.after || 0;
+  };
+  const rule = () => { y -= 7; ops.push(`0.75 G 0.6 w ${M} ${y.toFixed(1)} m ${PW - M} ${y.toFixed(1)} l S`); y -= 3; };
+  const name = S.name.trim() || '(no name entered)';
+  const img = /[^\x20-\x7e\xa1-\xff]/.test(name) ? nameImage(name) : null;
+  para('Lesson 4.8 - Conditions for Inference', {size: 17, font: 'F2'});
+  para('AP Statistics: record of student work', {size: 10, gray: 0.4, after: 6});
+  para(img ? 'Name:' : 'Name: ' + name, {size: 12, font: 'F2'});
+  if (img) ops.push(`q ${(img.w / img.k).toFixed(1)} 0 0 ${(img.h / img.k).toFixed(1)} ${(M + tw('Name: ', 12, true)).toFixed(1)} ${(y - img.base).toFixed(1)} cm /Im1 Do Q`);
+  para('Downloaded: ' + new Date().toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'}));
+  rule();
+  const count = ids => `${ids.filter(resolved).length} of ${ids.length} done, ${ids.filter(id => st(id).status === 'correct' && st(id).tries === 1).length} correct on the first try`;
+  const SEC = [['Activity: Do You Like Green Skittles?', [...ORDER.act1, ...ORDER.act2], 'Question '], ['Notes check', ORDER.notes, 'Question '], ['Check Your Understanding', ORDER.cyu, 'Question '], ['Homework', ORDER.hw, 'Homework ']];
+  para('Summary', {size: 12, font: 'F2', after: 2});
+  SEC.forEach((s, i) => { para(`${s[0]}: ${count(s[1])}`); if (i === 0) para('QuickNotes copied into notebook: ' + (S.copied ? 'yes' : 'no')); });
+  para(range(0, 4).every(stepDone) ? 'Every step of the lesson is finished.' : 'The lesson is NOT finished. Unfinished parts are marked "not checked yet" below.', {font: 'F2', after: 2});
+  for (const [title, ids, pre] of SEC) {
+    need(100); rule(); para(title, {size: 13, font: 'F2', after: 4});
+    for (const id of ids) {
+      const q = Q[id], s = st(id);
+      need(60);
+      para(`${pre}${q.tag || q.num}  -  ${statusTag(s)}`, {font: 'F2'});
+      para(strip(q.prompt), {size: 8.5, gray: 0.42, indent: 10});
+      for (const ln of workLines(q, s)) para(ln, {indent: 10});
+      y -= 7;
+    }
+  }
+  pages.push(ops);
+  const fontObj = n => `<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`;
+  const first = img ? 6 : 5;
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${pages.map((_, i) => `${first + 2 * i} 0 R`).join(' ')}] /Count ${pages.length} >>`, fontObj('Helvetica'), fontObj('Helvetica-Bold')];
+  if (img) objs.push(`<< /Type /XObject /Subtype /Image /Width ${img.w} /Height ${img.h} /ColorSpace /DeviceGray /BitsPerComponent 8 /Length ${img.data.length} >>\nstream\n${img.data}\nendstream`);
+  const res = `<< /Font << /F1 3 0 R /F2 4 0 R >>${img ? ' /XObject << /Im1 5 0 R >>' : ''} >>`;
+  pages.forEach((p, i) => {
+    const foot = pdfSafe('Lesson 4.8 - Conditions for Inference' + (img ? '' : '   |   ' + name) + `   |   Page ${i + 1} of ${pages.length}`);
+    const body = p.concat(`BT /F1 8 Tf 0.45 g ${M} 34 Td (${pesc(foot)}) Tj ET`).join('\n');
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources ${res} /Contents ${first + 2 * i + 1} 0 R >>`, `<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+  });
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off = [];
+  objs.forEach((o, i) => { off.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+const inViewer = !!(window.claude && typeof window.claude.use === 'function');
+let DL = null;
+if (inViewer) window.claude.use('downloads').then(n => { DL = n; }, () => {});
+$('#pdfBtn').onclick = () => {
+  const msg = t => { $('#pdfMsg').textContent = t; };
+  if (!S.name.trim()) { msg('Type your name first so your teacher knows whose work this is.'); $('#sname').focus(); return; }
+  let bytes;
+  try { bytes = buildPDF(); } catch (e) { msg('The PDF could not be made on this device. Use “Copy a text summary instead”.'); return; }
+  const filename = 'Lesson 4.8 - ' + (S.name.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9 ._-]/g, '').trim() || 'my work') + '.pdf';
+  const blob = new Blob([bytes], {type: 'application/pdf'});
+  if (DL) {
+    DL.save({filename, data: blob}).then(
+      () => msg(`Saved as “${filename}”. Upload that file to Google Classroom.`),
+      e => msg(e && e.code === 'declined' ? 'Download cancelled. Press the button again when you are ready.' : 'This viewer could not save the file. Use “Copy a text summary instead”.'));
+    return;
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  msg(inViewer ? 'If no PDF appeared, this viewer blocks downloads. Use “Copy a text summary instead”.' : `Look in your Downloads folder for “${filename}”, then upload it to Google Classroom.`);
+};
+
+/* ---------- footer tools ---------- */
+$('#resetAll').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} S = {q: {}, step: 0, copied: false, teacher: false, name: '', curve: false}; $('#copied').checked = false; $('#sname').value = ''; Object.keys(Q).forEach(renderQ); go(0); };
+$('#tgo').onclick = () => { if ($('#tcode').value.trim().toLowerCase() === CODE) { S.teacher = true; save(); refresh(); $('#tmsg').textContent = 'Every step is unlocked in this browser.'; } else $('#tmsg').textContent = 'That code does not match.'; };
+
+/* ---------- start ---------- */
+Object.keys(Q).forEach(renderQ);
+$('#copied').checked = S.copied;
+renderEx(); calc(); grab5();
+go(unlocked(S.step) ? S.step : 0);
+</script>
+
+</body>
+</html>
